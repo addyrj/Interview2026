@@ -41,6 +41,8 @@ from models_user import User          # ImportError
 
 ## ✅ Answer / Solution
 
+Save the three blocks as separate files in the same directory, then run `python3.13 main.py`.
+
 ```python
 # ============================================
 # SOLUTION  (3 files in the same folder)
@@ -60,6 +62,9 @@ class User:
         from models_order import Order     # Step 1: lazy import at CALL time (both modules loaded by then)
         return Order(item, self)           # create the order
 
+```
+
+```python
 # --- file: models_order.py (FIXED) ---
 from __future__ import annotations         # postponed annotations
 from models_user import User               # safe: models_user no longer imports us at top
@@ -69,6 +74,9 @@ class Order:
         self.item = item                   # product name
         self.owner = owner                 # owning user
 
+```
+
+```python
 # --- file: main.py ---
 from models_user import User               # works now
 

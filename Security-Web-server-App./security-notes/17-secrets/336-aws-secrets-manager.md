@@ -1,0 +1,19 @@
+# 336. AWS Secrets Manager
+
+**Risk level** · Assess exposure and impact in the deployed service.
+
+## 🔵 Definition or control
+
+Use AWS Secrets Manager with scoped retrieval and a planned rotation contract.
+
+**हिंदी में · इस सेक्शन का लक्ष्य** · गुप्त मानों की पहुँच, रोटेशन और हटाने की प्रक्रिया तय करें।
+
+## 🛡️ Defensive check
+
+- [ ] Verify a test workload can read its own secret only.
+
+## ⚫ Interview practice
+
+Explain where you would enforce this control in your stack. Describe the expected result of the check above and the evidence you would record.
+
+[Next topic 337](337-aws-parameter-store.md) · [Reference](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)

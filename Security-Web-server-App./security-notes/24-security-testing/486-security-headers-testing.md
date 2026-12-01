@@ -1,0 +1,19 @@
+# 486. Security Headers Testing
+
+**Risk level** · Assess exposure and impact in the deployed service.
+
+## 🔵 Definition or control
+
+Test security headers on actual browser-facing responses and across status codes.
+
+**हिंदी में · इस सेक्शन का लक्ष्य** · नियंत्रित टेस्ट वातावरण में नीतियों की जाँच दर्ज करें।
+
+## 🛡️ Defensive check
+
+- [ ] Check a document and an error response for the intended policy and MIME metadata.
+
+## ⚫ Interview practice
+
+Explain where you would enforce this control in your stack. Describe the expected result of the check above and the evidence you would record.
+
+[Next topic 487](487-ssl-testing-ssl-labs.md) · [Reference](https://owasp.org/projects/web-security-testing-guide)

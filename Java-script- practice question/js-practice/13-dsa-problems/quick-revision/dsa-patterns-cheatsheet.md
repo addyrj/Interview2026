@@ -339,3 +339,16 @@ O(n!)       → Permutations
 5. Complexity (1 min):
    - Time + Space with reasoning
 ```
+
+
+## Additional practice
+
+- [D301 · House Robber](../05-dynamic-programming/D301-house-robber.md)
+- [D302 · Longest Common Subsequence](../05-dynamic-programming/D302-longest-common-subsequence.md)
+- [D303 · Longest Substring Without Repeating Characters](../06-sliding-window/D303-longest-substring-without-repeating-characters.md)
+- [D304 · Minimum Size Subarray Sum](../06-sliding-window/D304-minimum-size-subarray-sum.md)
+- [D305 · Container With Most Water](../07-two-pointers/D305-container-with-most-water.md)
+- [D306 · Two Sum in a Sorted Array](../07-two-pointers/D306-two-sum-in-a-sorted-array.md)
+- [D307 · Kth Largest Element](../08-heaps/D307-kth-largest-element.md)
+- [D308 · Subsets](../09-backtracking/D308-subsets.md)
+- [D309 · Combination Sum](../09-backtracking/D309-combination-sum.md)

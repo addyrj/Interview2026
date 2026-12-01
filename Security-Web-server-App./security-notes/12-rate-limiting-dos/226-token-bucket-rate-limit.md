@@ -1,0 +1,19 @@
+# 226. Token Bucket Rate Limit
+
+**Risk level** · Assess exposure and impact in the deployed service.
+
+## 🔵 Definition or control
+
+A token bucket supports controlled bursts and refills at a defined rate.
+
+**हिंदी में · इस सेक्शन का लक्ष्य** · रिक्वेस्ट की गति, कनेक्शन और काम की लागत पर सीमाएँ रखें।
+
+## 🛡️ Defensive check
+
+- [ ] Simulate depletion and refill without relying on real sleep.
+
+## ⚫ Interview practice
+
+Explain where you would enforce this control in your stack. Describe the expected result of the check above and the evidence you would record.
+
+[Next topic 227](227-brute-force-protection.md) · [Reference](https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html)

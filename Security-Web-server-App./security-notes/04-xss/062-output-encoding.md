@@ -1,0 +1,19 @@
+# 062. Output Encoding
+
+**Risk level** · Assess exposure and impact in the deployed service.
+
+## 🔵 Definition or control
+
+Encode according to the exact output context, as HTML text and URL data have different grammars.
+
+**हिंदी में · इस सेक्शन का लक्ष्य** · अविश्वसनीय डेटा को ब्राउज़र में सुरक्षित तरीके से दिखाएँ।
+
+## 🛡️ Defensive check
+
+- [ ] Use a fixture containing ampersands and quotes and inspect the resulting DOM.
+
+## ⚫ Interview practice
+
+Explain where you would enforce this control in your stack. Describe the expected result of the check above and the evidence you would record.
+
+[Next topic 063](063-xss-filter-bypass-techniques.md) · [Reference](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)

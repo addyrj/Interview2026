@@ -1,0 +1,19 @@
+# 439. API Gateway Security (AWS)
+
+**Risk level** · Assess exposure and impact in the deployed service.
+
+## 🔵 Definition or control
+
+API Gateway can apply front-door authentication, limits and routing.
+
+**हिंदी में · इस सेक्शन का लक्ष्य** · क्लाउड पहचान, नेटवर्क और डेटा की अनुमतियाँ जाँचें।
+
+## 🛡️ Defensive check
+
+- [ ] Verify an unauthorized call fails and the downstream service enforces resource policy.
+
+## ⚫ Interview practice
+
+Explain where you would enforce this control in your stack. Describe the expected result of the check above and the evidence you would record.
+
+[Next topic 440](440-aws-security-hub.md) · [Reference](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html)

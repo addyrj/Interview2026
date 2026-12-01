@@ -1,0 +1,19 @@
+# 387. Randomness + Entropy
+
+**Risk level** · Assess exposure and impact in the deployed service.
+
+## 🔵 Definition or control
+
+Use a cryptographic random source for secrets and security challenges.
+
+**हिंदी में · इस सेक्शन का लक्ष्य** · सही क्रिप्टोग्राफ़िक तरीका और कुंजी नीति चुनें।
+
+## 🛡️ Defensive check
+
+- [ ] Review that secret generation never depends on ordinary application random functions.
+
+## ⚫ Interview practice
+
+Explain where you would enforce this control in your stack. Describe the expected result of the check above and the evidence you would record.
+
+[Next topic 388](388-uuid-vs-ulid-security.md) · [Reference](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html)

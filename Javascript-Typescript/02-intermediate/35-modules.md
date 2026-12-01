@@ -396,3 +396,23 @@ A5: ES Module imports are **live bindings** — not copies. If the exporting mod
 
 ## ➡️ Next Topic
 **36. Symbols and Well-Known Symbols** — JavaScript's unique identifier type और built-in hooks।
+
+## Topic 35 scope recap
+
+Script-level bindings, function-local variables, block bindings, and module bindings have different visibility. A `let` or `const` declared inside a block is scoped to that block. A `var` declared inside a block in a function belongs to that function. Top-level module declarations stay in the module unless exported. A classic script has different top-level rules.
+
+```javascript
+function read() {
+  if (true) {
+    var functionValue = 1;
+    const blockValue = 2;
+    console.log(blockValue);
+  }
+  console.log(functionValue, typeof blockValue);
+}
+read();
+// 2
+// 1 undefined
+```
+
+[Scope basics](../01-basics/28-scope.md) · [Scope chain](36-scope-chain.md)
