@@ -1,5 +1,19 @@
 # Fastapi Q&A
 
+## Start here for a five-year interview
+
+**Q. An async endpoint blocks other FastAPI requests. How do you debug it?**
+
+**A.** Reproduce with concurrent requests and check event-loop lag and traces. Replace synchronous I/O with an appropriate async driver or offload unavoidable blocking calls. Queue long CPU-heavy work and compare p95 and error rates.
+
+**Q. Where do you create a shared HTTP client or database pool?**
+
+**A.** Use lifespan to create and close process-level resources. Keep request sessions and units of work in request-scoped dependencies. Test startup failure, graceful shutdown and request isolation. [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/)
+
+**Q. How do you stop retries from creating duplicate orders?**
+
+**A.** Scope an idempotency key to the caller and operation. Persist the request fingerprint and result atomically with the write. Reject reuse with a different body and test concurrent submissions and retry after commit.
+
 ## [296. FastAPI — Complete Guide](../../../python-notes/11-fastapi/296-fastapi-complete.md)
 
 **Q1. How does FastAPI handle request validation automatically?**

@@ -1,5 +1,15 @@
 # Basics Q&A
 
+## Start here for a five-year interview
+
+**Q. Can a TypeScript interface validate data from an API?**
+
+**A.** Interfaces are erased at runtime. Parse untrusted input as unknown and validate its shape at the boundary. Return a controlled error when parsing fails. Test missing fields and wrong types. [TypeScript narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
+
+**Q. How do you model pending, success and failure without optional fields everywhere?**
+
+**A.** Use a discriminated union with a status tag and fields specific to each state. Narrow by the tag before reading those fields, and use an exhaustive switch so new states prompt compiler errors at consumers.
+
 ## [1. What is TypeScript + Why Use It](../../../typescript-notes/01-basics/001-what-is-typescript-why-use-it.md)
 
 **Q. Tricky interview question**

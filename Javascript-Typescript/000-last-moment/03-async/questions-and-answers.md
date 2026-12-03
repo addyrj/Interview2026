@@ -1,5 +1,15 @@
 # Async Q&A
 
+## Start here for a five-year interview
+
+**Q. Why can a request handler written with async still delay unrelated requests?**
+
+**A.** Marking a function async does not offload synchronous work. Measure event-loop lag and profile JSON parsing, CPU-heavy loops and synchronous I/O. Use async I/O for waits and bounded workers for CPU-heavy tasks. Compare p95 and event-loop lag after the change. [Node.js event-loop guidance](https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop)
+
+**Q. How would you process 10,000 async jobs without overwhelming an API?**
+
+**A.** Use a bounded worker pool or queue. Maintain separate controls for concurrency and requests per time window. Apply deadlines and retry only eligible failures with backoff, while collecting individual outcomes. Test peak in-flight work and cancellation.
+
 ## [70. Synchronous vs Asynchronous](../../03-async/70-synchronous-vs-asynchronous.md)
 
 **Q1. Synchronous और asynchronous code में मुख्य फर्क क्या है?**

@@ -1,5 +1,15 @@
 # Ota Cicd Q&A
 
+## Start here for a five-year interview
+
+**Q. Can this fix ship over the air or does it need a new store build?**
+
+**A.** JavaScript and asset changes can ship to compatible installed runtimes. An incompatible native change needs a new build and matching runtime version. Stage the rollout and monitor crashes by runtime. [Expo runtime versions](https://docs.expo.dev/eas-update/runtime-versions/)
+
+**Q. How do you respond to a bad OTA release?**
+
+**A.** Stop expanding the rollout, identify its channel and runtime, and restore a known-good compatible update through the supported release process. Verify recovery on devices with and without the bad update.
+
 ## [258. OTA Updates — What + Why](../../11-ota-cicd/258-ota-updates-what-why.md)
 
 **Q. Tricky interview question**
@@ -74,7 +84,7 @@ With `fallbackToCacheTimeout: 0` and `checkAutomatically: ON_LOAD`, when does a 
 
 **Q3. What is a "runtime version" in EAS Update?**
 
-**A.** Runtime version identifies which native build an OTA update is compatible with. An update will only apply if its `runtimeVersion` matches the installed app's `runtimeVersion`. This prevents a JS bundle from running on an incompatible native layer (e.g., a JS bundle that calls a native module that doesn't exist in the old build). Policies: `sdkVersion` (auto from Expo SDK), `appVersion` (your version string), or a custom string.
+**A.** Runtime version identifies which native build an OTA update is compatible with. An update will only apply if its `runtimeVersion` matches the installed app's `runtimeVersion`. This prevents a JS bundle from running on an incompatible native layer (e.g., a JS bundle that calls a native module that doesn't exist in the old build). Configure an explicit runtime version or choose a supported policy such as `fingerprint` or `appVersion`. Verify that native compatibility changes result in a new runtime version.
 
 **Q4. What are EAS Update branches?**
 

@@ -1,5 +1,15 @@
 # Mcp Q&A
 
+## Start here for a five-year interview
+
+**Q. An MCP tool times out. When can you retry?**
+
+**A.** Retry transient failures within a deadline when the operation is safe to repeat. For a write with an unknown outcome, look up the original operation by its idempotency key before repeating it. Surface an incomplete result if the outcome cannot be confirmed.
+
+**Q. What changes when MCP moves from local to remote?**
+
+**A.** Configure secure transport and validate authorization at the server. Scope tools to the caller and task, validate the token audience and required scopes where applicable, and check permissions again before a write. [MCP authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+
 ## [1. MCP — What + Why](../../../../ai-engineer-notes/Generative-Ai/01-mcp/001-mcp-what-why.md)
 
 **Q. Tricky interview question**

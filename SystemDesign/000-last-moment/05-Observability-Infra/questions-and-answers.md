@@ -1,5 +1,15 @@
 # Observability Infra Q&A
 
+## Start here for a five-year interview
+
+**Q. Tail latency rises while average latency is stable. What do you check?**
+
+**A.** Confirm the affected endpoints, regions and deployment versions. Inspect p95 and p99 alongside error rate, saturation and queue time. Use traces to locate the slow segment and compare a matched time window after mitigation.
+
+**Q. How would you set an SLO for an AI feature?**
+
+**A.** Define success from a user-visible outcome, including latency and a meaningful failure mode. Track availability separately from answer quality and use an evaluation sample for groundedness. Set a target from user needs and observed baseline, then define the response to a sustained breach.
+
 ## [100. Observability — Logs](../../05-Observability-Infra/100-Observability-Logs.md)
 
 **Q1. What are the three pillars of observability, and where do logs fit?**

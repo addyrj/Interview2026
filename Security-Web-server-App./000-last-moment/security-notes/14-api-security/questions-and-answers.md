@@ -1,5 +1,15 @@
 # Api Security Q&A
 
+## Start here for a five-year interview
+
+**Q. How do you verify tenant isolation for a resource detail endpoint?**
+
+**A.** Derive tenant identity from verified server-side context and bind it in the resource query. Test an owner, a same-tenant user with no permission, a different tenant and an unauthenticated caller. Apply compatible checks to list, update and export paths. [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+**Q. Can a model or UI decide whether a sensitive tool call is authorized?**
+
+**A.** Treat the proposed action as input. At the tool boundary, verify the caller, action, resource and applicable approval using server-side policy. Bind approvals to the exact operation and verify repeated submissions cannot duplicate effects.
+
 ## [261. API Security — Complete Guide](../../../security-notes/14-api-security/261-api-security-complete-guide.md)
 
 **Q. What should you remember about API Security — Complete Guide?**

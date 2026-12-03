@@ -1,5 +1,19 @@
 # Interview Playbook Q&A
 
+## Start here for a five-year interview
+
+**Q. What should I revise in the last five hours?**
+
+**A.** Spend 30 minutes choosing questions from the job's stack. Spend two hours answering priority Q&A aloud, one hour working through a failure scenario and 30 minutes sketching a system design. Use the final hour for a project story, a technical decision and a production issue from your own work.
+
+**Q. How do I explain a feature at a five-year level?**
+
+**A.** Start with the user problem and the constraints. State your responsibility and decision, mention the closest alternative, and explain the evidence that supported the choice. Finish with one measurable result or a concrete lesson from the rollout.
+
+**Q. What makes a production incident story credible?**
+
+**A.** State the first signal, user impact and your own role. Walk through how you narrowed the cause, mitigated the issue and confirmed recovery. Name one prevention step and how the team checked it.
+
 ## [01. How to Answer a Backend System Design Round (step-by-step framework)](../../11-Interview-Playbook/01-How-to-Answer-Backend-System-Design-Round.md)
 
 **Q1. What should you do in the first five minutes?**

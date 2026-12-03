@@ -1,5 +1,15 @@
 # Rag Pipeline Q&A
 
+## Start here for a five-year interview
+
+**Q. When would you choose RAG, a fixed workflow, or an agent?**
+
+**A.** Use retrieval when answers need evidence from changing documents. Use a fixed workflow when steps and permissions can be defined ahead of time. Use a bounded agent when the task requires tool selection at runtime. Compare each with a simpler baseline for accuracy, latency and cost.
+
+**Q. Retrieval returns no useful evidence. What do you do?**
+
+**A.** Attempt an approved query rewrite or rerank within a budget. If evidence remains weak, state the gap and ask for clarification or send the case to review. Test that a known unanswerable question does not produce unsupported claims.
+
 ## [181. RAG — What + Why — Complete Guide](../../../ai-engineer-notes/07-rag-pipeline/181-rag-complete.md)
 
 **Q. Tricky interview question**

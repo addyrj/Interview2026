@@ -1,5 +1,15 @@
 # Interview Problems Q&A
 
+## Start here for a five-year interview
+
+**Q. How would you deploy a small React and FastAPI AI feature?**
+
+**A.** Serve the frontend through a managed frontend host or CDN. Run the API on managed compute with workload identity and scoped network access. Use managed secrets and promote immutable artifacts. Test auth, streaming timeouts, traces and rollback on one cloud first.
+
+**Q. How would you choose serverless versus containers for the API?**
+
+**A.** Measure request duration, cold starts, streaming limits, concurrency and steady-state cost. Serverless can suit short bursty traffic. Managed containers can suit long-lived connections or sustained work. Queue tasks that outlive a request and persist job status.
+
 ## [301. Design 3-Tier App on AWS](../../../cloud-notes/18-interview-problems/301-design-3-tier-app-on-aws/notes.md)
 
 **Q1. [Easy] Why separate subnets per tier?**

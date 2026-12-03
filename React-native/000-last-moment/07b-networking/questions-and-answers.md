@@ -1,5 +1,15 @@
 # Networking Q&A
 
+## Start here for a five-year interview
+
+**Q. A mobile request fails as the app goes to the background. How do you recover?**
+
+**A.** Keep user-visible operation state durable when work must survive app restarts. Retry only when the platform and network allow it, use an idempotency identifier for writes, and refresh authoritative state on resume. Test backgrounding, reconnect and duplicate submission on both platforms.
+
+**Q. How do you stop cached mobile data from leaking between users?**
+
+**A.** Partition client data by authenticated identity and reset or switch query and storage state on logout or account change. Enforce authorization on the server. Test a sign-out followed by sign-in as another fixture account.
+
 ## [143. Fetch API in React Native](../../07b-networking/143-fetch-api-in-react-native.md)
 
 **Q. Tricky interview question**

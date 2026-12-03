@@ -1,5 +1,19 @@
 # React Hooks Q&A
 
+## Start here for a five-year interview
+
+**Q. When does useEffect cleanup run?**
+
+**A.** React runs the old cleanup before restarting an effect after a dependency change and runs the final cleanup on unmount. An empty dependency array means no dependency-driven re-runs. Development Strict Mode can add a setup, cleanup and setup cycle. [React useEffect](https://react.dev/reference/react/useEffect)
+
+**Q. How do you access fresh UI state in a subscription without reconnecting every time it changes?**
+
+**A.** Keep the dependency list tied to what defines the connection. In React 19.2 an Effect Event can access the latest state for non-reactive logic called by the effect. Keep values that change the connection in the dependency list. [React 19.2](https://react.dev/blog/2025/10/01/react-19-2)
+
+**Q. How do you debug stale results from a search effect?**
+
+**A.** Reproduce two requests completing out of order. Abort obsolete work where supported and guard state writes against outdated results. Use controlled delays to verify that only the latest result appears.
+
 ## [34. What are Hooks + Rules of Hooks](../../02-hooks/34-what-are-hooks.md)
 
 **Q1. What are React Hooks and why were they introduced?**
@@ -177,7 +191,7 @@ function App() {
 
 **Q1. When does the cleanup function run?**
 
-**A.** Before the effect runs again because a dependency changed, and once when the component unmounts. With `[]` it runs only on unmount.
+**A.** Before the effect runs again because a dependency changed, and once when the component unmounts. With `[]` there are no dependency-driven re-runs. Development Strict Mode can run an extra setup and cleanup cycle.
 
 **Q2. Which values does cleanup see, new or old?**
 
@@ -185,7 +199,7 @@ function App() {
 
 **Q3. Why does StrictMode run my effect twice in development?**
 
-**A.** React 18+ mounts, unmounts and re-mounts to check that your cleanup properly reverses the setup. It only happens in development. If it breaks your app (double requests, duplicate listeners), a cleanup is missing.
+**A.** In development, Strict Mode can run an extra setup, cleanup and setup cycle to check that cleanup reverses setup. Duplicate listeners suggest a cleanup problem. An extra request can occur even with cleanup, so cancel obsolete requests or guard their results.
 
 **Q4. How do you prevent a race condition in data fetching in an effect?**
 

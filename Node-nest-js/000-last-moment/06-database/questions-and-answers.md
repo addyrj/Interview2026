@@ -1,5 +1,15 @@
 # Database Q&A
 
+## Start here for a five-year interview
+
+**Q. A MERN API slows down under load. Where do you start?**
+
+**A.** Measure route p95, database duration, pool wait and Node event-loop lag. If database time dominates, inspect MongoDB's plan for the exact filter, projection and sort. Check the fix under concurrency and monitor errors.
+
+**Q. When does a MERN feature need a MongoDB transaction?**
+
+**A.** Use a transaction when the invariant spans documents and partial writes are unacceptable. Propagate the same session and account for retry behavior. Use a conditional atomic update when one document owns the invariant.
+
 ## [143. Connecting MySQL with Node.js](../../06-database/143-connecting-mysql-with-nodejs.md)
 
 **Q1. What's the difference between the `mysql` and `mysql2` npm packages?**

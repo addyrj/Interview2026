@@ -1,14 +1,28 @@
 # Langgraph Advanced Q&A
 
+## Start here for a five-year interview
+
+**Q. A run resumes after an external write. How do you prevent duplicates?**
+
+**A.** Give the write a stable idempotency key and persist its receipt. On replay, return the existing receipt. Place effects after a pause when possible. Test a crash after the write and before the checkpoint commits. [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
+
+**Q. Two parallel nodes return citations. How would you combine them?**
+
+**A.** Use separate output fields or a reducer with a deterministic merge rule. Merge by stable evidence ID and specify conflict behavior. Test both completion orders, duplicates and an empty branch.
+
+**Q. How do you debug an agent stuck in a loop?**
+
+**A.** Find repeated calls with unchanged arguments and no state progress in the trace. Add a no-progress condition and a run budget. Reproduce the loop with a fake tool and verify a clear terminal status.
+
 ## [201. LangGraph — Advanced State Design](../../../../ai-engineer-notes/Generative-Ai/06-langgraph-advanced/201-langgraph-advanced-state-design.md)
 
 **Q. What is the main interview takeaway from LangGraph — Advanced State Design?**
 
 **A.** Design graph state around what nodes read and write. Store artifact references and version decisions you may need to replay.
 
-**Q. How can you practise or verify this topic?**
+**Q. What should the persisted state contain?**
 
-**A.** Separate input facts, candidate classifications, cited evidence and final status.
+**A.** Keep validated input, candidate classifications, cited evidence IDs and final status in distinct fields. Persist large artifacts by reference and record the workflow version.
 
 [Related lessons](../../../../ai-engineer-notes/11-langgraph) · [Reference](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
@@ -18,9 +32,9 @@
 
 **A.** State keys act as channels with update semantics. Default replacement fits single writers and reducers fit deliberate merges.
 
-**Q. How can you practise or verify this topic?**
+**Q. Two nodes write to the same evidence field in one step. What happens?**
 
-**A.** Add two parallel writers for evidence and demonstrate why merge behavior must be explicit.
+**A.** Use separate fields or a reducer. A normal single-value channel does not resolve simultaneous writes. Test both update orders and duplicates.
 
 [Related lessons](../../../../ai-engineer-notes/11-langgraph) · [Reference](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
@@ -30,9 +44,9 @@
 
 **A.** Use Annotated state fields to associate reducer metadata with a field while retaining its type.
 
-**Q. How can you practise or verify this topic?**
+**Q. What does Annotated add to a state field?**
 
-**A.** Annotate an evidence list with a reducer and verify that two node updates survive.
+**A.** The type describes the value and the annotation supplies reducer metadata. An append reducer combines both lists. A keyed reducer can merge duplicate IDs.
 
 [Related lessons](../../../../ai-engineer-notes/11-langgraph) · [Reference](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
@@ -42,9 +56,9 @@
 
 **A.** operator.add appends list updates in reducers. Appending repeats duplicate items and order can affect interpretation.
 
-**Q. How can you practise or verify this topic?**
+**Q. What does an append reducer do with a duplicate citation?**
 
-**A.** Replay the same evidence ID and show why deduplication matters for a citation list.
+**A.** It appends the duplicate. If citations should be unique, merge by stable evidence ID and define which value wins when records conflict.
 
 [Related lessons](../../../../ai-engineer-notes/11-langgraph) · [Reference](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
@@ -54,9 +68,9 @@
 
 **A.** A custom reducer should encode the domain merge contract and handle parallel updates predictably.
 
-**Q. How can you practise or verify this topic?**
+**Q. What should an evidence reducer do on retries?**
 
-**A.** Merge evidence by stable ID and test collisions, duplicates and empty updates.
+**A.** Merge identical IDs and content into one record, apply a deterministic conflict rule and leave prior state intact on an empty update.
 
 [Related lessons](../../../../ai-engineer-notes/11-langgraph) · [Reference](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
@@ -282,9 +296,9 @@
 
 **A.** A dynamic interrupt pauses for an external value. A checkpointer and stable thread ID support resumption, and the interrupted node can replay.
 
-**Q. How can you practise or verify this topic?**
+**Q. What happens when the interrupted node resumes?**
 
-**A.** Request review for conflicting rules. Move external writes after the pause or protect them with idempotency.
+**A.** The node can run again from its beginning. Move side effects after the interrupt or use a stable idempotency key so replay is safe. A checkpointer and the same thread ID identify the saved run.
 
 [Related lessons](../../../../ai-engineer-notes/11-langgraph) · [Reference](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
@@ -294,9 +308,9 @@
 
 **A.** A node retry policy is suitable for transient failures. Persistent schema errors should surface quickly.
 
-**Q. How can you practise or verify this topic?**
+**Q. Which node failure would you retry?**
 
-**A.** Retry a lookup timeout within the run deadline and fail immediately on an invalid key.
+**A.** Retry a transient lookup timeout when the call can safely be repeated and the run has time left. Reject a permanently invalid key immediately. On a write with an unknown result, resolve the prior attempt before repeating it.
 
 [Related lessons](../../../../ai-engineer-notes/11-langgraph) · [Reference](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
@@ -306,9 +320,9 @@
 
 **A.** A fallback node returns a typed degraded result when the primary path cannot finish safely.
 
-**Q. How can you practise or verify this topic?**
+**Q. What should a fallback return when verified evidence is unavailable?**
 
-**A.** Return pending review with a reason after a dependency becomes unavailable.
+**A.** Return a typed pending-review result with a safe reason and a request ID. Preserve valid evidence already collected and keep an unverified result from reaching any write path.
 
 [Related lessons](../../../../ai-engineer-notes/11-langgraph) · [Reference](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
@@ -318,9 +332,9 @@
 
 **A.** An explicit error handler records expected failure outcomes and preserves useful context for diagnosis.
 
-**Q. How can you practise or verify this topic?**
+**Q. What should the error node expose?**
 
-**A.** Route known validation failures into an error response containing a correlation ID and safe reason.
+**A.** Return a safe failure code and correlation ID. Record diagnostic context in protected telemetry and avoid exposing credentials, internal traces or private input.
 
 [Related lessons](../../../../ai-engineer-notes/11-langgraph) · [Reference](https://docs.langchain.com/oss/python/langgraph/graph-api)
 

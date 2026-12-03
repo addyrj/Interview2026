@@ -1,5 +1,15 @@
 # Evaluation Deep Q&A
 
+## Start here for a five-year interview
+
+**Q. How do you decide whether to release a new agent version?**
+
+**A.** Compare with the deployed baseline on a versioned dataset with normal cases, missing evidence, tool failures and denied actions. Gate authorization and other critical invariants. Report groundedness, task success, p95 latency and cost per successful run.
+
+**Q. How do you trust an LLM judge?**
+
+**A.** Calibrate its rubric against blind human labels and inspect false passes. Use deterministic checks for citation IDs, permissions and expected tool arguments, and record judge and dataset versions.
+
 ## [251. Agent Evaluation — Full Framework](../../../../ai-engineer-notes/Generative-Ai/07-evaluation-deep/251-agent-evaluation-full-framework.md)
 
 **Q. What is the main interview takeaway from Agent Evaluation — Full Framework?**

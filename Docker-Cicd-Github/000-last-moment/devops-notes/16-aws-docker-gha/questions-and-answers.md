@@ -1,5 +1,11 @@
 # Aws Docker Gha Q&A
 
+## Start here for a five-year interview
+
+**Q. How should GitHub Actions authenticate to AWS or Azure?**
+
+**A.** Use OIDC workload federation and a least-privilege role or identity. Bind trust to the approved repository and ref or protected environment. Limit token minting to deployment jobs and verify an unauthorized branch is denied. [GitHub Actions OIDC](https://docs.github.com/en/actions/concepts/security/openid-connect)
+
 ## [376. AWS ECR — Complete Guide](../../../devops-notes/16-aws-docker-gha/376-aws-ecr-complete-guide.md)
 
 **Q. Tricky interview question**

@@ -118,7 +118,7 @@
 
 **Q: When would you choose to write a Native Module vs using `react-native-webview` to load a web SDK?**
 
-**A.** `WebView` with a web SDK is a valid option for: (1) SDKs that are web-only (no mobile SDK exists). (2) When native performance isn't critical. (3) Quick integration without native code. **Native Module is better when**: (1) The SDK is specifically provided as `.aar` (Android) or `.framework` (iOS) — Java/Kotlin APIs only, no web version. (2) Performance is critical (biometrics, encryption, real-time audio). (3) Need access to device hardware directly (custom Bluetooth device, NFC). (4) WebView adds 80MB overhead to app size. (5) The feature involves security — WebView's JS context has a larger attack surface. Rule: prefer existing community npm packages → Expo SDK → WebView SDK → Native Module (most expensive, but most powerful).
+**A.** `WebView` with a web SDK is a valid option for: (1) SDKs that are web-only (no mobile SDK exists). (2) When native performance isn't critical. (3) Quick integration without native code. **Native Module is better when**: (1) The SDK is specifically provided as `.aar` (Android) or `.framework` (iOS) — Java/Kotlin APIs only, no web version. (2) Performance is critical (biometrics, encryption, real-time audio). (3) Need access to device hardware directly (custom Bluetooth device, NFC). (4) WebView cost depends on the platform, integration and workload. Measure app size, startup, memory and responsiveness on supported devices. (5) The feature involves security — WebView's JS context has a larger attack surface. Rule: prefer existing community npm packages → Expo SDK → WebView SDK → Native Module (most expensive, but most powerful).
 
 **Q1. What is a Native Module in React Native?**
 

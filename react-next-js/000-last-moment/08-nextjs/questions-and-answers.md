@@ -1,5 +1,15 @@
 # Next.js Q&A
 
+## Start here for a five-year interview
+
+**Q. Where would you fetch private data in Next.js?**
+
+**A.** Fetch behind server-side authorization, keep credentials on the server, and send only necessary fields to the client. Choose cache boundaries explicitly so private data cannot be reused across users. [Next.js data fetching](https://nextjs.org/docs/app/getting-started/fetching-data)
+
+**Q. A page has a hydration mismatch. What do you check first?**
+
+**A.** Compare server output with the first client render. Look for timestamps, random values, locale differences and browser-only reads. Make the first render deterministic and move browser-dependent synchronization out of render.
+
 ## [166. Next.js — What It Is + Why Use It](../../08-nextjs/166-nextjs-intro.md)
 
 **Q1. What is Next.js and what problems does it solve over plain React?**

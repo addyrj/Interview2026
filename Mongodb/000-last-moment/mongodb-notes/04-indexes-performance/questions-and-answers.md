@@ -1,5 +1,15 @@
 # Indexes Performance Q&A
 
+## Start here for a five-year interview
+
+**Q. What matters in executionStats for a slow MongoDB find?**
+
+**A.** Compare nReturned, totalKeysExamined and totalDocsExamined. Inspect scans, fetches and sorts in the winning plan. Test a compound index for the exact query shape and compare latency and write overhead. [MongoDB explain results](https://www.mongodb.com/docs/manual/reference/explain-results/)
+
+**Q. When should you embed rather than reference?**
+
+**A.** Embed bounded data read or updated together. Reference independently owned or unbounded relationships. Defend the choice with expected read paths, document growth, consistency and update frequency.
+
 ## [41. What are Indexes + How B-Tree Works in MongoDB](../../../mongodb-notes/04-indexes-performance/041-what-are-indexes-and-how-btree-works.md)
 
 **Q. Tricky interview question**

@@ -1,5 +1,15 @@
 # Performance Tuning Q&A
 
+## Start here for a five-year interview
+
+**Q. A stored procedure becomes slow after a release. How do you investigate?**
+
+**A.** Verify that SQL time accounts for the regression. Use Query Store to compare plan history and runtime statistics for the same statement. Check blocking and the actual execution plan with representative parameters. Make the smallest supported change and compare duration, logical reads and write cost. [Microsoft Query Store guidance](https://learn.microsoft.com/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store)
+
+**Q. What suggests that a stored procedure has a parameter-sensitive plan?**
+
+**A.** A reused plan performs well for selective values but poorly for common ones. Compare actual and estimated row counts and runtime variation for different parameters. Check statistics, indexes and supported parameter-sensitive plan options before choosing a targeted mitigation.
+
 ## [Q142. Finding Slow Queries — DMVs and Query Store](../../../sqlserver-practice/10-performance-tuning/142-finding-slow-queries-dmvs-query-store.md)
 
 **Q.**

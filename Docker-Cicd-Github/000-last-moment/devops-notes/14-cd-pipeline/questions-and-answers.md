@@ -1,5 +1,15 @@
 # Cd Pipeline Q&A
 
+## Start here for a five-year interview
+
+**Q. How do you promote a release while keeping rollback dependable?**
+
+**A.** Build and test once, record the immutable image digest, and promote the same artifact. Smoke-test the user path and check the running version. Make schema changes backward compatible so the old app can still serve during rollback.
+
+**Q. CI is green but users see errors. What is your first move?**
+
+**A.** Stop further promotion and identify the version or cohort affected. Check gateway and app health, traces and schema compatibility. Restore a known compatible version if impact persists, then verify through a smoke test and user-facing metrics.
+
 ## [331. CD Pipeline — Complete Guide](../../../devops-notes/14-cd-pipeline/331-cd-pipeline-complete-guide.md)
 
 **Q. Tricky interview question**

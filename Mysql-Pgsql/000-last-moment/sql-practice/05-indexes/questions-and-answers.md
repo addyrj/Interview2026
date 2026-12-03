@@ -1,5 +1,15 @@
 # Indexes Q&A
 
+## Start here for a five-year interview
+
+**Q. How do you diagnose a slow MySQL query after a release?**
+
+**A.** Separate database time from application and queue time. Inspect EXPLAIN and use EXPLAIN ANALYZE on an appropriate staging read. Compare access paths, estimates, actual rows, sorting and elapsed time. Check writes and latency after an index change. [MySQL EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
+
+**Q. How would you index a tenant-scoped list sorted by creation time?**
+
+**A.** For equality on tenant and status followed by a creation-time sort, test a composite index beginning with the equality fields followed by ordered fields and a stable tie-breaker. Verify using realistic selectivity and write load.
+
 ## [Q081. B-Tree Index — How Does It Work?](../../../sql-practice/05-indexes/081-btree-index-how-it-works.md)
 
 **Q.**

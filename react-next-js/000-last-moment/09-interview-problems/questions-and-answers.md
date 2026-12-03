@@ -182,7 +182,7 @@ function Feed() {
 
 **Q4. Why store `onClose` in a ref?**
 
-**A.** Parents often pass an inline function, a new reference on each render. If the effect depended on it, the effect would clean up and re-run each time (unlocking scroll, restoring focus, re-adding listeners). The ref gives the effect the latest function without being a dependency. (React's `useEffectEvent` is the future replacement, version-dependent.)
+**A.** Parents often pass an inline function, a new reference on each render. If the effect depended on it, the effect would clean up and re-run each time (unlocking scroll, restoring focus, re-adding listeners). The ref gives the effect the latest function without being a dependency. (In React 19.2, `useEffectEvent` can express non-reactive logic invoked by the effect.)
 
 **Q5. Controlled vs uncontrolled modal API?**
 

@@ -1,5 +1,19 @@
 # Performance Q&A
 
+## Start here for a five-year interview
+
+**Q. A list stutters for users. How do you find the cause?**
+
+**A.** Reproduce in a release build on a representative device. Check JS and UI frame times separately, then profile row renders, image work and update frequency. Measure dropped frames and memory after the fix.
+
+**Q. What should you know about the New Architecture?**
+
+**A.** Fabric handles rendering and TurboModules expose native modules through JSI. Explain which layer affects the workload under investigation. React Native 0.82 runs only on the New Architecture. Label older migration behavior by version. [React Native 0.82](https://reactnative.dev/blog/2025/10/08/react-native-0.82)
+
+**Q. How do you replay an offline edit safely?**
+
+**A.** Persist the edit with an operation ID and base version, then replay it after reconnect. Deduplicate on the server and apply a domain-specific conflict rule. Test restart, repeated delivery and two-device conflicts.
+
 ## [155. React Native Performance Issues](../../08-performance/155-react-native-performance-issues.md)
 
 **Q. Tricky interview question**
@@ -26,7 +40,7 @@
 
 **Q5. New Architecture का क्या फ़ायदा?**
 
-**A.** Bridge की जगह JSI — synchronous native calls, कम serialization; Fabric से बेहतर rendering। (Expo SDK 52 में default; पुराने SDK में flag से।)
+**A.** JSI enables native interop and Fabric is the rendering system. React Native 0.82 runs only on the New Architecture. Older React Native and Expo projects had version-specific migration settings.
 
 ## [156. FlatList Optimization](../../08-performance/156-flatlist-optimization.md)
 
