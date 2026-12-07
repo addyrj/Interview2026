@@ -10,6 +10,16 @@
 
 **A.** Compare server output with the first client render. Look for timestamps, random values, locale differences and browser-only reads. Make the first render deterministic and move browser-dependent synchronization out of render.
 
+## Interview follow-ups
+
+**Q. How does renderToPipeableStream differ from renderToString?**
+
+**A.** On Node.js, renderToPipeableStream can start streaming the shell while Suspense boundaries wait, then send completed content later. renderToString returns a string and emits the nearest fallback for suspended content. In Next.js the framework normally manages the streaming renderer. [React streaming API](https://react.dev/reference/react-dom/server/renderToPipeableStream)
+
+**Q. How do useActionState and useFormStatus work together in React 19?**
+
+**A.** Use useActionState for the action's returned result, such as validation errors, and its pending state. Use useFormStatus in a component rendered inside the relevant form to reflect that form's submission status. Earlier material may call the precursor useFormState.
+
 ## [166. Next.js — What It Is + Why Use It](../../08-nextjs/166-nextjs-intro.md)
 
 **Q1. What is Next.js and what problems does it solve over plain React?**

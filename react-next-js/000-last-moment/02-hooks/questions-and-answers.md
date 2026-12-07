@@ -14,6 +14,20 @@
 
 **A.** Reproduce two requests completing out of order. Abort obsolete work where supported and guard state writes against outdated results. Use controlled delays to verify that only the latest result appears.
 
+## Interview follow-ups
+
+**Q. When should you use useSyncExternalStore?**
+
+**A.** Use it to subscribe to an external mutable source such as a browser API or a custom store. Supply subscribe and getSnapshot, and provide a matching server snapshot when rendering on the server. Return a cached snapshot when the source hasn't changed. Ordinary component state can stay in useState. [React reference](https://react.dev/reference/react/useSyncExternalStore)
+
+**Q. When should you use useInsertionEffect?**
+
+**A.** It is mainly for CSS-in-JS library authors who need to insert styles before layout effects read layout. Application code normally uses stylesheets, classes, useEffect for synchronization or useLayoutEffect for necessary measurements. [React reference](https://react.dev/reference/react/useInsertionEffect)
+
+**Q. What is useDebugValue useful for?**
+
+**A.** It gives a custom hook an optional label in React DevTools, such as Online or Offline. It helps inspect shared library hooks and has no effect on the UI. [React reference](https://react.dev/reference/react/useDebugValue)
+
 ## [34. What are Hooks + Rules of Hooks](../../02-hooks/34-what-are-hooks.md)
 
 **Q1. What are React Hooks and why were they introduced?**

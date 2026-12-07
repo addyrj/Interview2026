@@ -1,5 +1,15 @@
 # Intermediate Q&A
 
+## Interview follow-ups
+
+**Q. What is the difference between a private field and a module-scoped helper?**
+
+**A.** A class private field such as #count is enforced by the language and belongs to an instance unless declared static. A module-scoped helper is private to its module by default. Keep ordinary underscores as a convention only.
+
+**Q. How do you copy property descriptors rather than just values?**
+
+**A.** Use Object.getOwnPropertyDescriptors to capture descriptor flags, getters and setters, and Object.defineProperties to apply them. Object.assign instead reads enumerable own values and writes them to the target. Copying descriptors is still shallow.
+
 ## [35. Modules — import/export, ES Modules vs CommonJS](../../02-intermediate/35-modules.md)
 
 **Q1. What is the difference between ES Modules and CommonJS?**

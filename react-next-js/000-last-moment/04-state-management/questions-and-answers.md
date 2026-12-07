@@ -1,5 +1,23 @@
 # State management Q&A
 
+## Interview follow-ups
+
+**Q. When is a memoized Redux selector worth using?**
+
+**A.** Use createSelector for derived state that is expensive or returns a new reference such as a filtered array. Keep input selectors simple and stable, and derive the result in the output function. Verify that an unrelated action does not change the selected reference unnecessarily.
+
+**Q. Why normalize entities in Redux? What does createEntityAdapter give you?**
+
+**A.** Store ordered IDs separately from an ID-to-entity map. This avoids duplicated copies and lets a row subscribe to one entity. createEntityAdapter supplies common updates and selectors for this structure. Keep derived lists out of state unless they are independently meaningful. [Redux Toolkit reference](https://redux.js.org/toolkit/api/createEntityAdapter)
+
+**Q. How do you coordinate work across Redux slices?**
+
+**A.** Several slices can respond to the same domain action using extraReducers. Use a thunk or listener middleware for effects and multi-step coordination. Keep reducers pure and avoid dispatching from inside a reducer.
+
+**Q. How do you keep an async Redux request race-safe and serializable?**
+
+**A.** Store IDs, statuses and normalized errors in state. Keep promises and AbortControllers in the async layer. Abort obsolete requests where possible, and use a request ID or keyed result so a late response cannot overwrite a newer one.
+
 ## [100. RTK Query — Data Fetching](../../04-state-management/100-rtk-query-data-fetching.md)
 
 **Q1. RTK Query kya hai, aur createAsyncThunk se kya alag hai?**

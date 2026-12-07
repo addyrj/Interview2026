@@ -1,5 +1,27 @@
 # Advanced Q&A
 
+## Interview follow-ups
+
+**Q. What are import.meta and top-level await used for?**
+
+**A.** import.meta exposes host-provided module metadata. Its url is useful for resolving a file relative to that module. Top-level await is valid in ES modules and can delay evaluation of dependent modules. Avoid putting nonessential startup work on that dependency path. [import.meta reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta)
+
+**Q. How do ArrayBuffer, typed arrays and SharedArrayBuffer differ?**
+
+**A.** ArrayBuffer holds bytes. Typed arrays and DataView interpret those bytes. An ArrayBuffer can be transferred to a worker, detaching it from the sender. SharedArrayBuffer can be shared across eligible workers and needs explicit synchronization for shared writes. Atomics supplies supported synchronization operations. Browser use requires the applicable isolation conditions. [SharedArrayBuffer reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer)
+
+**Q. When would you use WeakRef or FinalizationRegistry?**
+
+**A.** Use them only for optional behavior that can tolerate nondeterministic collection. A WeakRef does not keep its target alive. A finalizer is not guaranteed to run promptly, so use explicit cleanup for sockets, file handles and important application state.
+
+**Q. How should you choose between Date, Intl and Temporal?**
+
+**A.** Use Intl to format values for users and modern date-time types when calendar or time-zone semantics matter. Temporal distinguishes an instant, calendar dates and zoned date-times. Check your supported runtimes and choose a polyfill or alternative when needed. [Temporal reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal)
+
+**Q. How do you prevent prototype pollution in an application that merges client data?**
+
+**A.** Validate input against a strict schema and copy only approved fields. Use Map or a null-prototype object where arbitrary string keys are required. Keep merge libraries maintained, avoid unbounded recursive merges of request objects, and test that rejected fields cannot change shared defaults.
+
 ## [100. Design Patterns in JavaScript](../../04-advanced/100-design-patterns-in-javascript.md)
 
 **Q. What is the main interview takeaway from Design Patterns in JavaScript?**

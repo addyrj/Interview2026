@@ -1,5 +1,31 @@
 # Basics Q&A
 
+## Interview follow-ups
+
+**Q. Which array methods mutate the input, and what should you use to preserve React state?**
+
+**A.** splice, sort and reverse mutate the array. slice copies a range. Use toSpliced, toSorted or toReversed when supported, or copy first and then mutate the copy. These are shallow operations. For numeric sorting, provide a comparator such as (a, b) => a - b.
+
+**Q. How do you distinguish an absent key, an inherited key and a key set to undefined?**
+
+**A.** Use Object.hasOwn(obj, key) for an own property. The in operator checks own and inherited properties. Reading obj[key] alone cannot distinguish a missing key from a stored undefined value. Object.keys counts only enumerable own string keys. Use Reflect.ownKeys when symbols and non-enumerable own keys also matter.
+
+**Q. How do const, preventExtensions, seal and freeze differ?**
+
+**A.** const prevents reassignment of the binding. preventExtensions disallows new own properties. seal also makes existing own properties non-configurable. freeze additionally makes existing own data properties non-writable. These are shallow restrictions and nested values can stay mutable.
+
+**Q. How do you define a custom error and preserve the original cause?**
+
+**A.** Extend Error, call super(message, { cause }) when wrapping an earlier error, and add a stable name or code for callers. Catch specific expected failures and let unexpected ones propagate to a boundary that logs and handles them.
+
+**Q. How do you validate numbers and choose between Number and BigInt?**
+
+**A.** Use Number.isFinite for a finite Number and Number.isNaN for the NaN value without coercion. Number uses floating-point representation, so use integer minor units within the safe-integer range or a decimal implementation for exact monetary arithmetic. BigInt supports arbitrary-size integers and cannot be directly mixed with Number in arithmetic.
+
+**Q. What is a sparse array, and why can iteration results differ?**
+
+**A.** A sparse array contains missing index properties rather than explicit undefined values. map and forEach skip holes, while for...of reads them as undefined. Array.from with a mapping function is a simple way to construct dense initialized values.
+
 ## [01. What is JavaScript + How it Works](../../01-basics/01-what-is-javascript.md)
 
 **Q1. What is JavaScript and how is it different from Java?**

@@ -10,6 +10,28 @@
 
 **A.** Use a bounded worker pool or queue. Maintain separate controls for concurrency and requests per time window. Apply deadlines and retry only eligible failures with backoff, while collecting individual outcomes. Test peak in-flight work and cancellation.
 
+## Interview follow-ups
+
+**Q. Does Promise.all cancel other work when one promise rejects?**
+
+**A.** No. Promise.all rejects its aggregate as soon as one input rejects, while other operations can continue. Use allSettled when you need every outcome and any when you need the first fulfillment. Use an AbortSignal with operations that support cancellation.
+
+**Q. How do you prevent stale async results and swallowed failures?**
+
+**A.** Cancel superseded fetches with AbortController and guard against outdated results before updating state. Treat intentional cancellations separately, and await or return the promise so real failures reach the caller. Also check response.ok because HTTP error statuses do not by themselves reject fetch.
+
+**Q. When would you use queueMicrotask rather than setTimeout?**
+
+**A.** queueMicrotask schedules work after the current stack clears, at the microtask checkpoint before the next task. A timer schedules a later task with a minimum delay. Keep microtasks short because recursively queuing them can delay rendering and other tasks.
+
+**Q. When would you choose an Observable or an async iterator over a Promise?**
+
+**A.** A Promise settles once. An Observable can deliver multiple pushed values and normally has an unsubscribe mechanism. An async iterator exposes successive values to the consumer through for await...of. Choose based on push or pull requirements, cancellation and backpressure.
+
+**Q. How does an async generator differ from a synchronous generator?**
+
+**A.** An async generator can await I/O and yields values through an async iterator whose next method returns a promise. Consume it with for await...of and design cleanup so early termination releases connections or streams.
+
 ## [70. Synchronous vs Asynchronous](../../03-async/70-synchronous-vs-asynchronous.md)
 
 **Q1. Synchronous और asynchronous code में मुख्य फर्क क्या है?**

@@ -1,5 +1,31 @@
 # Dom Browser Q&A
 
+## Interview follow-ups
+
+**Q. How do you send messages safely between a page and an iframe?**
+
+**A.** Use postMessage with an exact target origin when available. On receipt, check the sender origin, expected window and payload schema before acting. Keep sensitive actions subject to application authorization. [postMessage reference](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage)
+
+**Q. When should you use cookies, localStorage or sessionStorage, and how do tabs synchronize?**
+
+**A.** Cookies can be sent with matching HTTP requests. Use appropriate flags for server-issued sessions. localStorage persists for the origin across sessions, while sessionStorage is scoped by origin and tab. The storage event notifies other eligible documents, not the one that wrote the value. Keep sensitive credentials out of script-readable storage when the design permits. [Storage event](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event)
+
+**Q. When is EventSource preferable to WebSocket?**
+
+**A.** EventSource fits one-way server updates over HTTP with automatic reconnect. Design event IDs, replay and deduplication when updates must survive interruptions. WebSocket fits bidirectional messaging. Choose based on direction, authorization and infrastructure requirements. [EventSource reference](https://developer.mozilla.org/en-US/docs/Web/API/EventSource)
+
+**Q. How does a service worker survive restarts and provide offline behavior?**
+
+**A.** Treat its in-memory state as temporary. Store cacheable responses in Cache Storage and durable structured data in IndexedDB. A service worker has no page DOM. Communicate with clients through messages and test first load, offline navigation and deployment of a new cache version.
+
+**Q. When should a script call requestSubmit instead of submit?**
+
+**A.** requestSubmit behaves like activating a submit button: browser validation runs and a successful submission fires the submit event. Direct submit skips constraint validation and the submit event. Server validation still determines whether the request is accepted.
+
+**Q. How do you safely edit a query parameter without reloading?**
+
+**A.** Parse the current URL with URL, set the value through URLSearchParams, and use history.replaceState for changes such as filter refinements that should not add a Back entry. Use pushState when Back should restore the previous state. Avoid concatenating raw values into a query string.
+
 ## [136. DOM — Complete Guide](../../05-dom-browser/136-dom-complete-guide.md)
 
 **Q1. What is the DOM?**

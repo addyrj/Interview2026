@@ -1,5 +1,19 @@
 # Intermediate React Q&A
 
+## Interview follow-ups
+
+**Q. When would you use BrowserRouter or HashRouter?**
+
+**A.** BrowserRouter uses browser history and clean paths. Configure the host to serve the app for direct navigation to those paths. HashRouter keeps routing state in the fragment, which the browser does not send to the server. It can help when the host cannot rewrite paths.
+
+**Q. What work belongs in React Router loaders and actions?**
+
+**A.** In a data router, a loader obtains data needed by a route and an action handles its mutation submissions. After an action, the router can revalidate affected loader data. Use pending and route error states for navigation and failures, and enforce authorization at the server boundary. [Route objects](https://reactrouter.com/start/data/route-object)
+
+**Q. What should happen when an authenticated session expires during navigation?**
+
+**A.** Handle the server rejection, clear stale session state and redirect to sign-in. If you preserve the intended destination, accept only an approved internal route. Replace the login history entry after success where returning to it would be confusing.
+
 ## [58. Component Lifecycle (Class)](../../03-intermediate/58-component-lifecycle-class.md)
 
 **Q1. What are the main lifecycle methods of a class component?**

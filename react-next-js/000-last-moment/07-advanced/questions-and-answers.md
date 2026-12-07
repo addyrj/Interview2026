@@ -1,5 +1,19 @@
 # Advanced React Q&A
 
+## Interview follow-ups
+
+**Q. What should you use instead of shallow rendering or react-test-renderer for new React tests?**
+
+**A.** Render with Testing Library and assert what the user can observe, such as roles, text and interactions. Use a browser-level test for critical navigation or layout. React deprecates react-test-renderer and recommends Testing Library for modern tests. [React deprecation guidance](https://react.dev/warnings/react-test-renderer)
+
+**Q. How do you format translated messages and dates in a localized React app?**
+
+**A.** Set the locale and messages in IntlProvider. Use FormattedMessage for rendered content and useIntl to format values or produce an input placeholder string. Use formatDate or FormattedDate for dates and specify a time zone where the product requires one. [React Intl API](https://formatjs.github.io/docs/react-intl/api/)
+
+**Q. Where should you place an error boundary, and what will it miss?**
+
+**A.** Wrap routes or independently recoverable features so failure leaves the rest of the UI usable. A boundary handles errors thrown during rendering of descendants. Handle event-handler failures and independent async rejections explicitly. Log the component stack and provide a useful retry or navigation path.
+
 ## [136. React 18 — New Features](../../07-advanced/136-react-18-new-features.md)
 
 **Q1. What is concurrent rendering?**
