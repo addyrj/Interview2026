@@ -16,7 +16,7 @@ Old: Bridge (JSON serialization, async). New Architecture: JSI (JavaScript Inter
 JS Thread (your code), UI Thread/Main Thread (renders native components, handles touches), Native Modules Thread (device APIs like camera, location).
 
 **Q4. What is the New Architecture?**
-JSI (Bridge replacement) + Fabric (new synchronous renderer) + TurboModules (lazy-loaded native modules). Enabled in RN 0.74+ by default. Enables React 18 Concurrent Mode.
+JSI (Bridge replacement) + Fabric (new synchronous renderer) + TurboModules (lazy-loaded native modules). Default from RN 0.76 and required from RN 0.82. Enables React 18 Concurrent Mode.
 
 **Q5. What is Hermes?**
 Meta's JS engine for React Native. Pre-compiles JS to bytecode at build time (AOT) — 50-70% faster app startup vs JSC. Default since RN 0.64. Especially impactful on budget Android phones.

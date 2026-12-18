@@ -240,3 +240,7 @@ Hindi: v0.1 में packages बँटे और LCEL आया, v0.2 मे�
 
 ## ➡️ Next Topic
 **235. LCEL: LangChain Expression Language** — the pipe-based way to build chains in detail.
+
+## LangChain v1 update
+
+The preceding examples teach historical API patterns. See [LangChain v1 agents and middleware](langchain-v1-agents-middleware.md) for the current entry point, runtime context and MCP integration.

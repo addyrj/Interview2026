@@ -299,3 +299,7 @@ Hindi: `AgentExecutor` loop चलाता है: agent से पूछो, t
 
 ## ➡️ Next Topic
 **302. Agent Scratchpad** — the working memory of an agent loop and how it is rendered into the prompt.
+
+## LangChain v1 update
+
+The preceding examples teach historical API patterns. See [LangChain v1 agents and middleware](../08-langchain/langchain-v1-agents-middleware.md) for the current entry point, runtime context and MCP integration.

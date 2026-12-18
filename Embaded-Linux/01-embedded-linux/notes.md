@@ -38,3 +38,17 @@ Start with uptime, service state and listening ports. Compare the current logs w
 ## Interview exercise
 
 A chart stops updating while the page still loads. The page can be served even if the acquisition service is unhealthy. Check browser stream errors and the timestamp of the last valid sample, then trace the web gateway, service readiness and device input separately. An initialization issue and a fault during operation require different evidence.
+
+## Describe your Linux project experience
+
+**Q. Can you describe any projects or experiences you have had working with Linux?**
+
+**Answer.** Pick one project you can explain clearly in about a minute. Lead with the environment and your responsibility. Then describe a deployment, automation improvement, or fault you handled and how you verified the outcome.
+
+> In [real project], I used [Linux distribution or environment] for [development, deployment, or device integration]. I personally owned [your responsibility]. When [specific issue] happened, I checked [command, log, or metric you actually used]. That showed [observation]. I changed [what you did] and verified it by [test or follow-up evidence]. I documented [runbook, rollback, or regression check] for the team.
+
+Fill in the years, distribution, tools, and outcome from your own experience. Use a measured improvement only if you can explain its baseline. If your Linux work was application deployment or CI, say so and distinguish it from cross-compiling, board bring-up, or maintaining Yocto images.
+
+**Example to rehearse if it matches your background.** An app on Linux served static pages while API requests failed after a release. Use the [Linux command lab](../08-linux-command-lab/notes.md#5-trace-a-local-browserapi-connection) to explain comparing service logs, the listening port, and the local health endpoint. Describe how you separated a routing error from a failed service start and verified a browser request after the fix.
+
+**Likely follow-ups.** Which service did you personally configure? Which evidence ruled out the alternative cause? What would change if the same service ran on a constrained target board?

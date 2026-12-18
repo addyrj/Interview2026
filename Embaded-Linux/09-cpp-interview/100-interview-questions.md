@@ -1,6 +1,6 @@
 # 100 C++ interview questions and answers
 
-Study the explanations and examples here. For the same numbered questions in a shorter format, use [quick revision](../000-last-moment/09-cpp-interview/questions-and-answers.md).
+Study the explanations and examples here. For the same numbered questions in a shorter format, use [quick revision](../000-last-moment/09-cpp-interview-question-and-answer.md).
 
 ## Language and build basics
 

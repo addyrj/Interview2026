@@ -1,14 +1,19 @@
 # 05. Old Architecture vs New Architecture
+
+> **Version timeline.** RN 0.68 introduced the opt-in, 0.74 made Bridgeless default within the New Architecture, 0.76 enabled the architecture by default, and 0.82 made it the only runtime. Expo SDK 52 defaulted new apps to the New Architecture. SDK 54 was the last Expo line allowing the legacy architecture. Use the version-matched migration guide for older apps. [RN 0.76](https://reactnative.dev/blog/2024/10/23/release-0.76-new-architecture) · [RN 0.82](https://reactnative.dev/blog/2025/10/08/react-native-0.82) · [Expo migration](https://docs.expo.dev/guides/new-architecture/)
+
+[Architecture overview](https://reactnative.dev/architecture/landing-page) · [Threading model](https://reactnative.dev/architecture/threading-model)
+
 # हिंदी में: पुरानी Architecture vs नई Architecture
 # Platform: Android ✅ | iOS ✅ | Both ✅
 
 ---
 
 ## 🔵 Simple Definition (English)
-React Native's **Old Architecture** (pre-2022) had the Bridge at its core — all JS↔Native communication went through JSON messages asynchronously. The **New Architecture** (2022–present, default in RN 0.74+) replaces the Bridge with JSI, replaces the async renderer with Fabric, and replaces eager-loaded native modules with lazy TurboModules.
+React Native's **Old Architecture** (the original runtime used through RN 0.81) had the Bridge at its core — all JS↔Native communication went through JSON messages asynchronously. The **New Architecture** (2022–present, default in RN 0.76+) replaces the Bridge with JSI, replaces the async renderer with Fabric, and replaces eager-loaded native modules with lazy TurboModules.
 
 ## 🔵 सरल परिभाषा (Hindi)
-React Native की **Old Architecture** (2022 से पहले) में Bridge core था — सब JS↔Native communication JSON messages से asynchronously होती थी। **New Architecture** (2022–present, RN 0.74+ में default) Bridge को JSI से, async renderer को Fabric से, और eager-loaded native modules को lazy TurboModules से replace करती है।
+React Native की **Old Architecture** (मूल runtime, RN 0.81 तक उपलब्ध) में Bridge core था — सब JS↔Native communication JSON messages से asynchronously होती थी। **New Architecture** (2022–present, RN 0.76+ में default) Bridge को JSI से, async renderer को Fabric से, और eager-loaded native modules को lazy TurboModules से replace करती है।
 
 ---
 
@@ -16,19 +21,19 @@ React Native की **Old Architecture** (2022 से पहले) में Br
 ```
 OLD ARCHITECTURE PROBLEMS:
 ❌ All data must be JSON-serializable (no ArrayBuffer, no BigInt)
-❌ Always async — can't make sync native calls
-❌ ALL native modules loaded at startup (slow startup time)
+❌ Most bridge traffic was asynchronous; sync APIs were limited
+❌ Eager native module initialization could increase startup time
 ❌ Shadow Thread separate from UI Thread — sync layout impossible
 ❌ React 18 concurrent features impossible (async rendering needed)
 ❌ 60fps animation from JS thread was unreliable
 
 NEW ARCHITECTURE SOLUTIONS:
-✅ JSI: any JS type can reference native, no serialization limit
+✅ JSI exposes host values and functions; native type conversion and ownership still apply
 ✅ Synchronous calls possible when needed
 ✅ TurboModules: lazy load — only used modules initialize
 ✅ Fabric: sync layout, direct UIManager access
 ✅ React 18 Concurrent Mode works!
-✅ Reanimated v3 on UI thread = guaranteed 60/120fps
+✅ UI-runtime animations can reduce JS-driven frame work; measure frame time on devices
 ```
 
 ## 🔴 यह क्यों बना? (Hindi)
@@ -199,8 +204,8 @@ const styles = StyleSheet.create({
 ## 📱 Android vs iOS Difference
 | Feature | Android | iOS |
 |---------|---------|-----|
-| New Arch default | RN 0.74+ | RN 0.74+ |
-| Hermes default | RN 0.64+ | RN 0.64+ |
+| New Arch default | RN 0.76+ | RN 0.76+ |
+| Hermes default | RN 0.70+ | RN 0.70+ |
 | Enable flag | `android/gradle.properties` | `ios/Podfile` ENV var |
 | Play Store impact | Smaller APK with Hermes | App Store same |
 
@@ -210,7 +215,7 @@ const styles = StyleSheet.create({
 
 Expo way:
 ```json
-// app.json — New Architecture enabled by default in SDK 50+
+// app.json — Migration example for older SDKs with an architecture flag
 {
   "expo": {
     "newArchEnabled": true
@@ -219,7 +224,7 @@ Expo way:
 // No native files to touch — Expo handles everything
 ```
 
-CLI way:
+CLI migration example for RN versions up to 0.81 (respect the installed iOS dependency manager):
 ```
 android/gradle.properties:
   newArchEnabled=true
@@ -268,42 +273,42 @@ Then:
 
 ## 🧠 Tricky Interview Question
 
-**Q: If New Architecture is so much better, why don't all apps use it?**
+**Q. Why did teams migrate gradually, and how would you migrate today?**
 
-**Answer:** Three reasons: (1) **Library compatibility** — thousands of React Native libraries rely on the old Bridge API. Migrating takes time; many popular libraries (Firebase, Maps) only recently completed New Architecture support. (2) **Migration risk** — existing production apps work fine on old arch. Enabling New Architecture can break subtle things (gesture handling, animation timing). The "if it ain't broke, don't fix it" mindset. (3) **Gradual rollout** — Meta itself rolled it out to Facebook/Instagram gradually, testing on millions of devices. New projects should use it; old projects should migrate carefully with extensive testing.
+**Answer.** Teams phased migration because of library compatibility and release risks. RN 0.76 made it default and 0.82 requires the New Architecture. Use a compatible intermediate release if necessary, verify each critical native module and test actual release builds before upgrading.
 
 ---
 
 ## ⚫ Interview Questions + Answers
 
 **Q1: What are the 3 main changes in React Native's New Architecture?**
-A1: (1) **JSI (JavaScript Interface)**: replaces the Bridge — JS holds direct C++ references, sync calls possible, no JSON serialization. (2) **Fabric**: new native renderer — replaces the async Shadow Thread, enables synchronous layout, supports React 18 concurrent features. (3) **TurboModules**: lazy-loaded native modules — only modules you use are initialized, improving startup time.
+A1: (1) **JSI (JavaScript Interface)**: host functions and objects enable sync or async interaction through a C++ runtime interface. (2) **Fabric**: new native renderer — changes the render, commit and mount pipeline, enables synchronous layout, supports React 18 concurrent features. (3) **TurboModules**: lazy-loaded native modules — only modules you use are initialized, improving startup time.
 
 **Q2: What was the Bridge and why was it a problem?**
-A2: The Bridge was the only communication channel between JS Thread and Native Thread. Every message was serialized to a JSON string, sent async, and deserialized on the other side. Problems: (1) All data must be JSON-serializable (no typed arrays, etc.). (2) Everything is async — can't get sync results. (3) High overhead from double serialization. (4) Bottleneck at high message frequency (animations at 60fps). (5) All native modules loaded eagerly = slow startup.
+A2: The Bridge was the only communication channel between JS Thread and Native Thread. Most calls traveled as batched, serializable argument values through an asynchronous bridge, with conversion on either side. Problems: (1) All data must be JSON-serializable (no typed arrays, etc.). (2) Everything is async — can't get sync results. (3) High overhead from double serialization. (4) Bottleneck at high message frequency (animations at 60fps). (5) Eager native module initialization could increase startup time.
 
 **Q3: What is Fabric in React Native?**
-A3: Fabric is the new native renderer (replaces UIManager). Old renderer used a separate Shadow Thread for layout calculations — results came back async. Fabric integrates layout calculation with the rendering pipeline and uses JSI for synchronous access. Key benefits: (1) Can render synchronously (useful for `<Suspense>` boundaries). (2) Supports React 18 concurrent features (startTransition, etc.). (3) Direct C++ access from JS via JSI.
+A3: Fabric is the New Architecture renderer for React Native host views. Old renderer used a separate Shadow Thread for layout calculations — results came back async. Fabric integrates layout calculation with the rendering pipeline and uses JSI for synchronous access. Key benefits: (1) Can render synchronously (useful for `<Suspense>` boundaries). (2) Supports React 18 concurrent features (startTransition, etc.). (3) Direct C++ access from JS via JSI.
 
 **Q4: What are TurboModules?**
-A4: TurboModules are the New Architecture's native module system. Old system: ALL native modules (camera, location, contacts, etc.) were loaded and initialized at app startup — even if never used. TurboModules: lazy-loaded, initialized only when first accessed via JSI. Result: faster startup time (only loads what you need), better memory usage, and synchronous access possible.
+A4: TurboModules are the New Architecture's native module system. The old runtime often initialized modules eagerly, depending on their configuration and platform. TurboModules: lazy-loaded, initialized only when first accessed via JSI. Result: faster startup time (only loads what you need), better memory usage, and synchronous access possible.
 
 **Q5: How do you enable New Architecture in an Expo app?**
-A5: In `app.json`: `{ "expo": { "newArchEnabled": true } }`. Expo SDK 50+ enables it by default for new projects. Then rebuild: `npx expo run:android` / `npx expo run:ios` (not just `npx expo start`). With EAS Build: `eas build --platform android` will use the setting automatically. Note: This requires a native build — Expo Go doesn't support New Architecture apps.
+A5: RN 0.68 introduced the opt-in, 0.74 made Bridgeless default within the New Architecture, 0.76 enabled the architecture by default, and 0.82 made it the only runtime. Expo SDK 52 defaulted new apps to the New Architecture. SDK 54 was the last Expo line allowing the legacy architecture. Use the version-matched migration guide for older apps. [RN 0.76](https://reactnative.dev/blog/2024/10/23/release-0.76-new-architecture) · [RN 0.82](https://reactnative.dev/blog/2025/10/08/react-native-0.82) · [Expo migration](https://docs.expo.dev/guides/new-architecture/) Expo Go supports its bundled New Architecture runtime. Custom native modules require a matching development or release build.
 
 ---
 
 ## 🔷 When to Use + When Not to Use
 ✅ **Enable New Architecture when:**
 - New project (2024+) — always start with it
-- Expo SDK 50+ — it's the default
+- Expo SDK 52 defaulted new apps to the New Architecture
 - Need Reanimated v3 / Gesture Handler v2 best performance
 - Need React 18 concurrent features
 
-❌ **Stay on Old Architecture when:**
-- Existing large project with unconfirmed library compatibility
-- Using libraries that haven't migrated yet
-- Don't have time for thorough testing before next release
+**For a historical migration on RN 0.81 or earlier:**
+- Inventory native dependencies with unconfirmed New Architecture compatibility.
+- Enable and verify the New Architecture on the supported intermediate version.
+- Upgrade to RN 0.82 or later after dependency and release testing.
 
 ---
 
@@ -358,12 +363,12 @@ NEW ARCHITECTURE:
 ## ⚡ 3-Line Summary
 **English:**
 1. Old Architecture used an async JSON Bridge for all JS↔Native communication — slow, limited to JSON types, all modules loaded at startup.
-2. New Architecture (RN 0.74+ default) uses JSI (direct C++ access) + Fabric (sync renderer) + TurboModules (lazy modules) — faster, synchronous possible, smaller startup cost.
+2. New Architecture (RN 0.76+ default, 0.82+ required) uses JSI (direct C++ access) + Fabric (sync renderer) + TurboModules (lazy modules) — faster, synchronous possible, smaller startup cost.
 3. Enable in new projects; migrate existing projects carefully after verifying all third-party libraries support New Architecture.
 
 **Hindi:**
 1. Old Architecture async JSON Bridge use करती थी — slow, JSON types तक limited, सारे modules startup पर load।
-2. New Architecture (RN 0.74+ default) JSI (direct C++ access) + Fabric (sync renderer) + TurboModules (lazy modules) use करती है — faster, synchronous possible।
+2. New Architecture (RN 0.76+ default, 0.82+ required) JSI (direct C++ access) + Fabric (sync renderer) + TurboModules (lazy modules) use करती है — faster, synchronous possible।
 3. New projects में हमेशा enable करो; existing projects में carefully migrate करो — सभी third-party libraries की compatibility check करने के बाद।
 
 ---

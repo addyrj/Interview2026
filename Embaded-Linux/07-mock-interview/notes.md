@@ -1,5 +1,7 @@
 # Mock interview for JR-074207
 
+For the reported questions and process responsibilities, use the [Cyient interview prep](cyient-interview.md).
+
 ## 45-minute system design round
 
 **Prompt.** Design the browser interface and supporting software for a networked instrument. An operator needs live readings, alarms and an authorized configuration screen. The product has limited device resources and may be disconnected from the internet.

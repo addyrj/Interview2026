@@ -2,7 +2,7 @@
 # हिंदी में: नया Architecture (Fabric + TurboModules)
 # Platform: Android ✅ | iOS ✅ | Both ✅
 
-> **Expo SDK 54 (React Native 0.81) target** — check current docs — APIs change between SDKs. New Architecture is the default for new projects since RN 0.76 (Expo SDK 52 made it default for new apps); later SDKs move toward making it mandatory (legacy removed). Verify your SDK's release notes.
+> **Expo SDK 54 (React Native 0.81) target** — check current docs — APIs change between SDKs. New Architecture is the default for new projects since RN 0.76 (Expo SDK 52 made it default for new apps); RN 0.82 and Expo SDK 55 require the New Architecture. This lesson uses SDK 54 as a historical migration target.
 
 ---
 
@@ -190,7 +190,7 @@ npx react-native run-ios          # rebuild (macOS)
 ## 🧠 Tricky Interview Question
 **Q: After enabling the New Architecture, one old library crashes on launch. The app uses Bridgeless mode. What is likely wrong and what can you do?**
 
-**Answer:** The library may access `NativeModules` / bridge APIs (`RCTBridge`, `ReactContext.getCatalystInstance`) that do not exist in Bridgeless mode. Options: upgrade to a version with New Architecture support, rely on the interop layer if it works, patch with `patch-package`, or temporarily set `newArchEnabled: false` (only on SDKs that still allow it).
+**Answer:** The library may access `NativeModules` / bridge APIs (`RCTBridge`, `ReactContext.getCatalystInstance`) that do not exist in Bridgeless mode. Options: upgrade to a version with New Architecture support, rely on the interop layer if it works, patch with `patch-package`, or temporarily use the legacy architecture on a historically compatible RN 0.81 / Expo SDK 54 migration build. On RN 0.82+ upgrade, replace or fix the library.
 
 ---
 

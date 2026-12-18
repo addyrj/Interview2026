@@ -1,6 +1,6 @@
 # C++ basics for an embedded Linux interview
 
-Use the [100 interview questions](100-interview-questions.md) for study and the [100-question quick revision page](../000-last-moment/09-cpp-interview/questions-and-answers.md) before the interview. The interview material assumes broadly available modern C++. The lab targets **C++17**. Questions involving a newer standard, such as C++20's span and erase_if, identify it explicitly. Confirm the team's compiler, language standard and exception policy when discussing deployment.
+Use the [100 interview questions](100-interview-questions.md) for study and the [100-question quick revision page](../000-last-moment/09-cpp-interview-question-and-answer.md) before the interview. The interview material assumes broadly available modern C++. The lab targets **C++17**. Questions involving a newer standard, such as C++20's span and erase_if, identify it explicitly. Confirm the team's compiler, language standard and exception policy when discussing deployment.
 
 ## Start with types and lifetime
 

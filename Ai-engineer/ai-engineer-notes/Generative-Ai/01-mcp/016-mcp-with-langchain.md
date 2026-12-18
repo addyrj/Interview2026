@@ -252,3 +252,7 @@ Hindi: Adapter MCP tools को LangChain tools बना देता है।
 **017. MCP with LangGraph** - build the graph yourself (StateGraph + ToolNode) with a persistent MCP session.
 
 ---
+
+## LangChain v1 update
+
+See [the current agent and middleware lesson](../../08-langchain/langchain-v1-agents-middleware.md) for the v1 factory and version-specific MCP adapter examples.

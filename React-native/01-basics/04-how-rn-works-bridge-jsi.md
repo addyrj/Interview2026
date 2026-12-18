@@ -1,30 +1,35 @@
 # 04. How React Native Works — Bridge / JSI
+
+> **Version timeline.** RN 0.68 introduced the opt-in, 0.74 made Bridgeless default within the New Architecture, 0.76 enabled the architecture by default, and 0.82 made it the only runtime. Expo SDK 52 defaulted new apps to the New Architecture. SDK 54 was the last Expo line allowing the legacy architecture. Use the version-matched migration guide for older apps. [RN 0.76](https://reactnative.dev/blog/2024/10/23/release-0.76-new-architecture) · [RN 0.82](https://reactnative.dev/blog/2025/10/08/react-native-0.82) · [Expo migration](https://docs.expo.dev/guides/new-architecture/)
+
+[Architecture overview](https://reactnative.dev/architecture/landing-page) · [Threading model](https://reactnative.dev/architecture/threading-model)
+
 # हिंदी में: React Native काम कैसे करता है — Bridge और JSI
 # Platform: Android ✅ | iOS ✅ | Both ✅
 
 ---
 
 ## 🔵 Simple Definition (English)
-React Native has two "worlds" — JavaScript (your code) and Native (Android/iOS). They need to communicate. The **old way** was the **Bridge** — JSON messages sent asynchronously between both sides. The **new way** is **JSI (JavaScript Interface)** — direct memory access between JS and Native, much faster, synchronous.
+React Native has two "worlds" — JavaScript (your code) and Native (Android/iOS). They need to communicate. The **old way** was the **Bridge** — JSON messages sent asynchronously between both sides. The **new way** is **JSI (JavaScript Interface)** — a C++ runtime interface exposing host functions and objects to JavaScript. It avoids the legacy bridge path and allows synchronous or asynchronous work depending on the implementation.
 
 ## 🔵 सरल परिभाषा (Hindi)
-React Native के दो "worlds" हैं — JavaScript (आपका code) और Native (Android/iOS)। इन्हें communicate करना होता है। **पुराना तरीका** था **Bridge** — दोनों sides के बीच JSON messages asynchronously भेजे जाते थे। **नया तरीका** है **JSI (JavaScript Interface)** — JS और Native के बीच direct memory access, बहुत fast, synchronous।
+React Native के दो "worlds" हैं — JavaScript (आपका code) और Native (Android/iOS)। इन्हें communicate करना होता है। **पुराना तरीका** था **Bridge** — दोनों sides के बीच JSON messages asynchronously भेजे जाते थे। **नया तरीका** है **JSI (JavaScript Interface)** — C++ runtime interface है जो JS को native host functions और objects देता है। Implementation के अनुसार calls sync या async हो सकती हैं।
 
 ---
 
 ## 🔴 Problem it Solves
 ```
 PROBLEM WITH OLD BRIDGE:
-❌ Every message had to be serialized to JSON (slow)
+❌ Calls commonly crossed a batched bridge as serializable structured data
 ❌ Communication was asynchronous (delay)
 ❌ JS thread blocked during heavy operations
 ❌ Dropped frames during complex animations
 ❌ Large data transfers were expensive
 
 JSI SOLUTION:
-✅ JS can directly reference C++ objects (no serialization)
+✅ JS can use host objects/functions without the legacy serialized bridge
 ✅ Synchronous calls possible
-✅ Much faster native module calls
+✅ Can reduce overhead for suitable native calls
 ✅ Enables Fabric (new renderer) + TurboModules
 ```
 
@@ -34,7 +39,7 @@ Bridge की problems:
 ❌ हर message JSON में serialize करना → slow
 ❌ Asynchronous → delay
 ❌ Heavy operations पर frames drop
-JSI: direct memory access → fast, synchronous possible
+JSI: native host binding → sync or async calls, depending on implementation
 ```
 
 ---
@@ -47,36 +52,36 @@ OLD ARCHITECTURE (Bridge):
   Step 1 → Your JS code calls a native function
            e.g., camera.takePicture()
 
-  Step 2 → React Native serializes call to JSON
+  Step 2 → React Native packages the call as serializable arguments (illustrative shape)
            '{"module":"Camera","method":"takePicture","args":{}}'
 
-  Step 3 → JSON message sent across the Bridge (async)
+  Step 3 → Batched message crosses the Bridge (usually async)
            JS Thread → [BRIDGE] → Native Thread
 
-  Step 4 → Native Thread deserializes JSON, executes
+  Step 4 → Native module receives converted arguments and executes
            Takes picture...
 
-  Step 5 → Result serialized back to JSON
+  Step 5 → Result packaged for return
            '{"success":true,"uri":"file://..."}'
 
-  Step 6 → JSON sent back across Bridge
+  Step 6 → Result sent back across Bridge
            Native Thread → [BRIDGE] → JS Thread
 
-  Step 7 → JS deserializes, resolves Promise
-           ❌ SLOW: double serialization, async overhead
+  Step 7 → JS receives result and resolves Promise
+           Conversion, batching and scheduling add overhead
 
 NEW ARCHITECTURE (JSI):
 ────────────────────────────────────────────
   Step 1 → JS engine (Hermes) gets a C++ host object
-           cameraRef.current → direct JS ref to C++ Camera object
+           cameraRef.current → a JS host object wrapping a camera adapter
 
   Step 2 → JS calls method DIRECTLY on C++ object
-           cameraRef.takePicture() → direct call, NO JSON!
+           cameraRef.takePicture() → host function call (camera capture may remain asynchronous)
 
   Step 3 → C++ Camera module executes natively
 
-  Step 4 → Returns result DIRECTLY to JS (can be synchronous!)
-           ✅ FAST: no serialization, direct memory access
+  Step 4 → Returns result or resolves an asynchronous operation on completion
+           The legacy bridge path is avoided; expensive operations still need scheduling
 ```
 
 ## 🟢 कैसे काम करता है? (Hindi)
@@ -267,17 +272,17 @@ const styles = StyleSheet.create({
 
 Expo way:
 ```
-Expo SDK 50+ uses New Architecture by default
+Expo SDK 52 made it default for new apps. Use this flag only on older SDKs that allow choosing the architecture.
 In app.json:
 {
   "expo": {
     "newArchEnabled": true
   }
 }
-Expo handles all the native config — you don't touch it!
+For Expo prebuild projects, config plugins generate the corresponding native files.
 ```
 
-CLI way:
+CLI migration example for RN versions up to 0.81 (respect the installed iOS dependency manager):
 ```
 In android/gradle.properties:
 newArchEnabled=true
@@ -352,7 +357,7 @@ A3: (1) **JS Thread**: Runs JavaScript code — your business logic, state updat
 A4: Old `Animated` API drives animations from the JS Thread. If JS Thread is busy (data fetching, JSON parsing), animation frame updates are delayed → dropped frames → jank. Solutions: (1) `useNativeDriver: true` on Animated — moves to UI thread. (2) Reanimated v3 with `useSharedValue` + `withTiming/withSpring` — runs entirely on UI thread via JSI. (3) Keep JS Thread work minimal during animations.
 
 **Q5: What is the New Architecture in React Native?**
-A5: New Architecture = JSI + Fabric + TurboModules. **JSI**: direct C++ communication, no JSON bridge. **Fabric**: new synchronous renderer that replaces the async Shadow Thread — enables synchronous layout calculations and better concurrent React support. **TurboModules**: lazy-loaded native modules via JSI — only the modules you actually use get loaded at startup. Together: better performance, React 18 concurrent features support, synchronous capabilities.
+A5: New Architecture = JSI + Fabric + TurboModules. **JSI**: C++ runtime bindings that avoid the legacy bridge transport. **Fabric**: new synchronous renderer that changes the render, commit and mount pipeline — enables synchronous layout calculations and better concurrent React support. **TurboModules**: lazy-loaded native modules via JSI — only the modules you actually use get loaded at startup. Together: better performance, React 18 concurrent features support, synchronous capabilities.
 
 ---
 
@@ -360,10 +365,10 @@ A5: New Architecture = JSI + Fabric + TurboModules. **JSI**: direct C++ communic
 ✅ **Enable New Architecture when:**
 - New project starting fresh
 - Need 60/120fps smooth animations (Reanimated v3)
-- Using Expo SDK 50+ (auto-enabled)
+- Using Expo SDK 52 or later (new apps defaulted to it)
 - React Native 0.71+
 
-❌ **Stick with old architecture when:**
+**Historical migration constraints (RN 0.81 and earlier):**
 - Legacy project with many third-party native modules that haven't updated
 - Critical production app where testing time is limited
 - Native modules that use old Bridge APIs (will break with JSI)

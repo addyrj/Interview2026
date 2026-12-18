@@ -378,7 +378,7 @@ ELEMENT MAPPING:
   div        →   View          →  UIView / android.view.View
   p, h1-h6   →   Text          →  UILabel / TextView
   img        →   Image         →  UIImageView / ImageView
-  button     →   Pressable     →  UIButton / Button
+  button     →   Pressable     →  host view + press interaction logic
   input      →   TextInput     →  UITextField / EditText
   ul + li    →   FlatList      →  UITableView / RecyclerView
   <a>        →   Pressable     →  (handled by navigation)

@@ -337,8 +337,8 @@ export default function TimingBasic() {
 ## 🚀 New Architecture & Advanced (01 + 09-advanced)
 
 - **What:** JSI + Fabric + TurboModules + Codegen; no async JSON bridge. Gives lazy module loading, sync access, concurrent React features, type safety. हिंदी: पुराने Bridge की जगह JSI।
-- **Default since (notes disagree, verify):** 01-basics says RN 0.74+ (and Expo SDK 50+ for new projects); 09-advanced says RN 0.76+ / SDK 52+. Check the current docs for your SDK.
-- **Enable:** Expo `app.json` `"newArchEnabled": true`, then rebuild (`npx expo run:android`); CLI: `newArchEnabled=true` in `android/gradle.properties` (+ iOS Podfile). Check every third-party library supports it; libs that use the old bridge APIs may break in Bridgeless mode.
+- **Architecture timeline.** RN 0.68 introduced the opt-in, 0.74 made Bridgeless default within the New Architecture, 0.76 enabled the architecture by default, and 0.82 made it the only runtime. Expo SDK 52 defaulted new apps to the New Architecture. SDK 54 was the last Expo line allowing the legacy architecture. Use the version-matched migration guide for older apps. [RN 0.76](https://reactnative.dev/blog/2024/10/23/release-0.76-new-architecture) · [RN 0.82](https://reactnative.dev/blog/2025/10/08/react-native-0.82) · [Expo migration](https://docs.expo.dev/guides/new-architecture/)
+- **Migration flags:** In RN 0.81 / Expo SDK 54 and earlier compatible versions, enable the architecture and rebuild the native app. RN 0.82+ requires the New Architecture. Check every third-party native library and the installed iOS dependency manager.
 - **Fabric:** C++ shadow tree + Yoga layout, then native mount; sync layout reads; view flattening (`collapsable={false}` when needed).
 - **TurboModules:** lazy, JSI-based, type-safe. Write `NativeXxx.ts` spec; Codegen (`codegenConfig` in package.json) generates native interfaces; missing methods fail at compile time. Keep sync methods tiny.
 - **Native modules:** Kotlin/Swift for proprietary SDKs; return Promises, always resolve or reject; prefer community packages / Expo SDK first; iOS `RCT_EXPORT_MODULE` or Expo Modules API.

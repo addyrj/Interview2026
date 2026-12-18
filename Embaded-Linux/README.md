@@ -13,6 +13,7 @@ For a five-hour review, use the [last-minute Q&A](000-last-moment/README.md) alo
 | [React device interface](05-react-device-interface/notes.md) | Typed UI state, live charts, reconnect, authorization and testing |
 | [Debugging and release](06-debugging-and-release/notes.md) | A practical investigation, versioning, service deployment and rollback |
 | [Mock interview](07-mock-interview/notes.md) | A system design exercise, implementation prompts and experience questions |
+| [Cyient interview prep](07-mock-interview/cyient-interview.md) | Reported questions, requirements, qualification tests, compliance matrices and technical leadership |
 | [Linux command lab](08-linux-command-lab/notes.md) | Command flags, expected output and troubleshooting on the instrument or Yocto build host |
 | [C++ interview](09-cpp-interview/README.md) | Language basics, ownership, STL, concurrency, native device integration and a runnable practice exercise |
 

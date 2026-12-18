@@ -30,4 +30,14 @@ The test cases cover a positive sample, a negative sample, an invalid version an
 
 A reader thread validates frames and publishes state through a bounded queue. A service worker consumes the queue and serves browser clients. If a chart consumer falls behind, it can receive a downsampled current view. If exact records must be preserved, acquisition needs its own reliable recording path. Keep queue bounds, loss counters and shutdown behavior explicit.
 
-For a C++-focused interview, continue with the [C++ study guide](../09-cpp-interview/README.md) and [quick revision Q&A](../000-last-moment/09-cpp-interview/questions-and-answers.md).
+For a C++-focused interview, continue with the [C++ study guide](../09-cpp-interview/README.md) and [quick revision Q&A](../000-last-moment/09-cpp-interview-question-and-answer.md).
+
+## What is an interface?
+
+**Q. What is an interface?**
+
+**Answer.** An interface is a contract between components. It defines what a caller can request, what results and errors to expect, and any rules for timing, ownership, or concurrency. A language-level interface, such as an abstract C++ class, expresses part of that contract. An API, device protocol, or hardware abstraction layer can also be an interface.
+
+**Embedded example.** A measurement service consumes a source abstraction. A real implementation reads the board and a fixture implementation returns recorded frames. Agree on units, quality, acquisition timestamps, deadline behavior, and the meaning of no reading. Then run the same contract cases against both implementations and hardware-specific tests against the target. [C++ sample source example](../09-cpp-interview/measurement-practice.cpp)
+
+**Follow-up.** What does a mock prove? It lets you reproduce particular inputs, timeouts and errors and verify the caller's behavior. Hardware integration still needs to verify the real driver, timing, and device behavior.

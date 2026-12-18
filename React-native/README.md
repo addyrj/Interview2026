@@ -22,6 +22,7 @@
 | `11-ota-cicd/` | 258–268 | EAS Update, OTA, GitHub Actions |
 | `12-monetization/` | 269–275 | IAP, RevenueCat, AdMob, Stripe |
 | `13-interview-problems/` | 276–300 | Practical build problems |
+| [`14-versions-and-platform-choices/`](14-versions-and-platform-choices/README.md) | Reference | Release history, Kotlin and other platform comparisons, upgrade scenarios |
 | `quick-revision/` | — | Cheatsheets, checklists, top 50 Q&A |
 
 ---

@@ -131,8 +131,8 @@ import { Pressable, Text, StyleSheet } from 'react-native';
 <Pressable style={styles.button} onPress={() => console.log('Tapped!')}>
   <Text style={styles.text}>Pay Now</Text>
 </Pressable>
-// React Native uses Pressable → becomes UIButton (iOS) or Button (Android)
-// ACTUAL native component!
+// Pressable manages press interactions around a React Native host view.
+// The platform host view is not necessarily a native UIButton or Android Button.
 ```
 
 ```swift
